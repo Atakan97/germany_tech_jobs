@@ -64,8 +64,7 @@ class AdzunaFetcher(BaseFetcher):
                     "sort_by": "date",
                 }
 
-                if config.MAX_DAYS_OLD is not None:
-                    params["max_days_old"] = config.MAX_DAYS_OLD
+                params["max_days_old"] = config.JOB_RETENTION_DAYS
 
                 url = config.ADZUNA_BASE_URL.format(page=page)
                 results = self._request(url, params)

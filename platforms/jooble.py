@@ -3,7 +3,8 @@ import requests
 from typing import List, Dict, Any
 from models import Job
 from platforms.base import BaseFetcher
-from services.text_utils import build_job, clean_text, published_within_max_days
+from services.text_utils import build_job, clean_text
+from services.job_dates import published_within_days
 import config
 
 
@@ -89,7 +90,7 @@ class JoobleFetcher(BaseFetcher):
                     )
                     salary = item.get("salary")
 
-                    if not published_within_max_days(published_at):
+                    if not published_within_days(published_at):
                         continue
 
                     job = build_job(

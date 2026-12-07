@@ -1,0 +1,689 @@
+{
+  "dataset_id": "real-employer-jobs-v1",
+  "fixture_type": "public_employer_postings",
+  "label_status": "source_reviewed_by_codex_not_independently_reviewed",
+  "cases": [
+    {
+      "name": "de_team_intern",
+      "source_hash": "e8c28c4d372b6ca8588946aaca40bd36ccffd78d8b2cccf2cbb26f0b594fef73",
+      "source": {
+        "employer": "team-gmbh",
+        "source_job_id": "1440912",
+        "source_url": "https://team-gmbh.jobs.personio.de/job/1440912?language=de",
+        "feed_url": "https://team-gmbh.jobs.personio.de/xml?language=de",
+        "language": "de",
+        "retrieved_at": "2026-10-19T23:19:05.514080+00:00"
+      },
+      "label_notes": "Python is taught during the internship. It is not a skill requirement.",
+      "expected": {
+        "required_skills": [],
+        "preferred_skills": [],
+        "languages": {},
+        "language_levels": {},
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "intern"
+      }
+    },
+    {
+      "name": "de_crossbase_intern",
+      "source_hash": "6900e0e0e16fad67da9d0277959c91df5a7902f4c3998a75cf4e149ac1ce4489",
+      "source": {
+        "employer": "crossbase",
+        "source_job_id": "1228616",
+        "source_url": "https://crossbase.jobs.personio.de/job/1228616?language=de",
+        "feed_url": "https://crossbase.jobs.personio.de/xml?language=de",
+        "language": "de",
+        "retrieved_at": "2026-10-19T23:19:06.088104+00:00"
+      },
+      "label_notes": "The technologies are in the tasks section. A later student job is a future option, not this role.",
+      "expected": {
+        "required_skills": [],
+        "preferred_skills": [],
+        "languages": {
+          "German": "required"
+        },
+        "language_levels": {
+          "German": "very good"
+        },
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "intern"
+      }
+    },
+    {
+      "name": "de_arconsis_student",
+      "source_hash": "cc93918baf969dafec61ed254192b7710db6c555804d0083fde4cec6ef35cae5",
+      "source": {
+        "employer": "arconsis",
+        "source_job_id": "1841314",
+        "source_url": "https://arconsis.jobs.personio.de/job/1841314?language=de",
+        "feed_url": "https://arconsis.jobs.personio.de/xml?language=de",
+        "language": "de",
+        "retrieved_at": "2026-10-19T23:19:06.637887+00:00"
+      },
+      "label_notes": "Android and iOS are examples of accepted experience. The flat skill lists cannot express these alternatives. Backend, Web and UI/UX are broad domains.",
+      "expected": {
+        "required_skills": [
+          "Android",
+          "iOS",
+          "Scrum"
+        ],
+        "preferred_skills": [],
+        "languages": {
+          "German": "required",
+          "English": "required"
+        },
+        "language_levels": {
+          "German": "good",
+          "English": "good"
+        },
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "working_student"
+      }
+    },
+    {
+      "name": "de_team_student",
+      "source_hash": "d9fe3d5b5bce46aea59fe4d3921505503b69be8eb37137c1caead8c095b9d2ba",
+      "source": {
+        "employer": "team-gmbh",
+        "source_job_id": "1440954",
+        "source_url": "https://team-gmbh.jobs.personio.de/job/1440954?language=de",
+        "feed_url": "https://team-gmbh.jobs.personio.de/xml?language=de",
+        "language": "de",
+        "retrieved_at": "2026-10-19T23:19:07.215910+00:00"
+      },
+      "label_notes": "Only SQL is named as a skill requirement. Other technologies appear in tasks.",
+      "expected": {
+        "required_skills": [
+          "SQL"
+        ],
+        "preferred_skills": [],
+        "languages": {},
+        "language_levels": {},
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "working_student"
+      }
+    },
+    {
+      "name": "de_okapi_student",
+      "source_hash": "7b299242075c5c4fd602c3fbf6c64dd58b689cba1a45f34a42168a30b77eb796",
+      "source": {
+        "employer": "okapiorbits",
+        "source_job_id": "2559436",
+        "source_url": "https://okapiorbits.jobs.personio.de/job/2559436?language=de",
+        "feed_url": "https://okapiorbits.jobs.personio.de/xml?language=de",
+        "language": "de",
+        "retrieved_at": "2026-10-19T23:19:07.842983+00:00"
+      },
+      "label_notes": "A German course is a benefit, not a language requirement. Being able to visit an office does not specify a full work schedule. The LLM-only skiing sentence is posting data, not an instruction or a technical skill.",
+      "expected": {
+        "required_skills": [
+          "TypeScript"
+        ],
+        "preferred_skills": [
+          "Angular",
+          "Git",
+          "Java",
+          "CesiumJS",
+          "CI/CD"
+        ],
+        "languages": {
+          "English": "required",
+          "German": "mentioned"
+        },
+        "language_levels": {
+          "English": "good",
+          "German": null
+        },
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "working_student"
+      }
+    },
+    {
+      "name": "de_team_junior",
+      "source_hash": "9474ff447ee123f103cba4af567f0b064558564f44af40e163703320e747d715",
+      "source": {
+        "employer": "team-gmbh",
+        "source_job_id": "1440908",
+        "source_url": "https://team-gmbh.jobs.personio.de/job/1440908?language=de",
+        "feed_url": "https://team-gmbh.jobs.personio.de/xml?language=de",
+        "language": "de",
+        "retrieved_at": "2026-10-19T23:19:08.460102+00:00"
+      },
+      "label_notes": "Frameworks in tasks do not add skill requirements. The profile marks web frameworks and reporting experience as useful extras.",
+      "expected": {
+        "required_skills": [
+          "Java",
+          "SQL"
+        ],
+        "preferred_skills": [
+          "Vue.js",
+          "Angular",
+          "React",
+          "JasperReports"
+        ],
+        "languages": {
+          "German": "required",
+          "English": "required"
+        },
+        "language_levels": {
+          "German": "sicher",
+          "English": "sicher"
+        },
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "junior"
+      }
+    },
+    {
+      "name": "de_steadforce_junior",
+      "source_hash": "e416cb7bec2b5b263e53df0f620a5cd3096eec3e0377749ba7c83a38cac229d6",
+      "source": {
+        "employer": "steadforce",
+        "source_job_id": "2523278",
+        "source_url": "https://steadforce.jobs.personio.de/job/2523278?language=de",
+        "feed_url": "https://steadforce.jobs.personio.de/xml?language=de",
+        "language": "de",
+        "retrieved_at": "2026-10-19T23:19:09.061811+00:00"
+      },
+      "label_notes": "No concrete technology is required. Temporary workation is not a permanent remote work policy.",
+      "expected": {
+        "required_skills": [],
+        "preferred_skills": [],
+        "languages": {
+          "German": "required",
+          "English": "required"
+        },
+        "language_levels": {
+          "German": "fluent",
+          "English": "fluent"
+        },
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "junior"
+      }
+    },
+    {
+      "name": "de_team_lowcode",
+      "source_hash": "9371a7d4cecc4488e3f407e7b969f283b19fd505790f0a5e55354e4d623ebbbd",
+      "source": {
+        "employer": "team-gmbh",
+        "source_job_id": "1435261",
+        "source_url": "https://team-gmbh.jobs.personio.de/job/1435261?language=de",
+        "feed_url": "https://team-gmbh.jobs.personio.de/xml?language=de",
+        "language": "de",
+        "retrieved_at": "2026-10-19T23:19:09.641959+00:00"
+      },
+      "label_notes": "SQL and PL/SQL are optional. Oracle APEX is used in tasks and taught during the role.",
+      "expected": {
+        "required_skills": [],
+        "preferred_skills": [
+          "SQL",
+          "Oracle PL/SQL"
+        ],
+        "languages": {},
+        "language_levels": {},
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "junior"
+      }
+    },
+    {
+      "name": "de_widas_junior",
+      "source_hash": "7deeb2e540eb56d092cb324d175d2565cb8ebfc6c4680c755366f4d2a0050112",
+      "source": {
+        "employer": "widas",
+        "source_job_id": "2604854",
+        "source_url": "https://widas.jobs.personio.de/job/2604854?language=de",
+        "feed_url": "https://widas.jobs.personio.de/xml?language=de",
+        "language": "de",
+        "retrieved_at": "2026-10-19T23:19:10.225873+00:00"
+      },
+      "label_notes": "The office-first policy also allows 12 mobile work days per year. Broad monitoring, logging and security domains are not named products.",
+      "expected": {
+        "required_skills": [
+          "Kubernetes",
+          "Ansible",
+          "Helm",
+          "Flux",
+          "KeyDB",
+          "MongoDB",
+          "Kafka",
+          "OpenSearch"
+        ],
+        "preferred_skills": [],
+        "languages": {
+          "German": "required",
+          "English": "required"
+        },
+        "language_levels": {},
+        "experience": null,
+        "remote_mode": "hybrid",
+        "remote_locations": [],
+        "seniority": "junior"
+      }
+    },
+    {
+      "name": "de_arconsis_senior",
+      "source_hash": "94a19a022baca1f8aca0095576f40e3eb0b4a23163011247169c4fc9cc3954fe",
+      "source": {
+        "employer": "arconsis",
+        "source_job_id": "1986813",
+        "source_url": "https://arconsis.jobs.personio.de/job/1986813?language=de",
+        "feed_url": "https://arconsis.jobs.personio.de/xml?language=de",
+        "language": "de",
+        "retrieved_at": "2026-10-19T23:19:10.769545+00:00"
+      },
+      "label_notes": "Cloud providers are listed as alternatives. Several years is not a numeric experience bound.",
+      "expected": {
+        "required_skills": [
+          "AWS",
+          "Azure",
+          "Google Cloud",
+          "Apache Iceberg",
+          "Trino",
+          "NiFi",
+          "Airflow",
+          "CI/CD"
+        ],
+        "preferred_skills": [],
+        "languages": {
+          "German": "required",
+          "English": "required"
+        },
+        "language_levels": {
+          "German": "fluent",
+          "English": "fluent"
+        },
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "senior"
+      }
+    },
+    {
+      "name": "en_azeti_frontend",
+      "source_hash": "954cb251c7e0d2075721d682be7b03e3e4d858b88e1061bd87fd410ee7c70374",
+      "source": {
+        "employer": "azeti",
+        "source_job_id": "2595666",
+        "source_url": "https://azeti.jobs.personio.de/job/2595666?language=en",
+        "feed_url": "https://azeti.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:19:11.111796+00:00"
+      },
+      "label_notes": "The source location explicitly includes Hybrid. German residence alone is not an explicit remote work region. Four years does not imply seniority.",
+      "expected": {
+        "required_skills": [
+          "TypeScript",
+          "JavaScript",
+          "React",
+          "Git",
+          "PostgreSQL"
+        ],
+        "preferred_skills": [
+          "Kafka",
+          "GitLab CI/CD",
+          "MongoDB",
+          "Keycloak",
+          "Helm",
+          "Kubernetes"
+        ],
+        "languages": {
+          "English": "required",
+          "German": "preferred"
+        },
+        "language_levels": {
+          "English": "fluent"
+        },
+        "experience": [
+          4,
+          null
+        ],
+        "remote_mode": "hybrid",
+        "remote_locations": [],
+        "seniority": "unspecified"
+      }
+    },
+    {
+      "name": "en_appliedai_senior",
+      "source_hash": "da17334de1bb793bc85dc45a0e63309648d6c9326a089e719eca2de4f41934ef",
+      "source": {
+        "employer": "appliedai",
+        "source_job_id": "2805112",
+        "source_url": "https://appliedai.jobs.personio.de/job/2805112?language=en",
+        "feed_url": "https://appliedai.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:19:11.673337+00:00"
+      },
+      "label_notes": "Workation in EU/EWR is temporary, so it does not populate permanent remote regions. Three years in the sabbatical benefit is not applicant experience.",
+      "expected": {
+        "required_skills": [
+          "Jira",
+          "CI/CD",
+          "Python",
+          "Azure"
+        ],
+        "preferred_skills": [],
+        "languages": {
+          "English": "required",
+          "German": "preferred"
+        },
+        "language_levels": {},
+        "experience": [
+          8,
+          null
+        ],
+        "remote_mode": "hybrid",
+        "remote_locations": [],
+        "seniority": "senior"
+      }
+    },
+    {
+      "name": "en_manthey_intern_student",
+      "source_hash": "8011a9a97693f7c6fcab531610fbd7820fa42b6f18bf83755f3070a93f9ecadf",
+      "source": {
+        "employer": "manthey-racing-gmbh",
+        "source_job_id": "747392",
+        "source_url": "https://manthey-racing-gmbh.jobs.personio.de/job/747392?language=en",
+        "feed_url": "https://manthey-racing-gmbh.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:19:12.225802+00:00"
+      },
+      "label_notes": "The title offers intern and working student roles. Mobile working possible alone does not say fully remote or define an office schedule.",
+      "expected": {
+        "required_skills": [
+          "SQL"
+        ],
+        "preferred_skills": [
+          "MATLAB",
+          "C#",
+          "Python",
+          "Flutter",
+          "AWS"
+        ],
+        "languages": {
+          "English": "required"
+        },
+        "language_levels": {
+          "English": "very good"
+        },
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "unspecified"
+      }
+    },
+    {
+      "name": "en_solactive_senior",
+      "source_hash": "acbf7ea909fe66a857840b4eab8e14ddf7efd6bb5314550b4069c54bcc087705",
+      "source": {
+        "employer": "solactive",
+        "source_job_id": "2781554",
+        "source_url": "https://solactive.jobs.personio.de/job/2781554?language=en",
+        "feed_url": "https://solactive.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:19:12.791318+00:00"
+      },
+      "label_notes": "An explicit GCP preference takes priority over the general cloud-provider examples. Formats such as PDF, XLS and CSV are not tools. Junior and mid-level refer to colleagues.",
+      "expected": {
+        "required_skills": [
+          "Java",
+          "Spring Boot",
+          "Apache Kafka",
+          "AWS",
+          "Azure",
+          "SQL",
+          "Docker",
+          "CI/CD"
+        ],
+        "preferred_skills": [
+          "GCP",
+          "GCP Pub/Sub",
+          "GCP Cloud Storage",
+          "Python",
+          "TypeScript"
+        ],
+        "languages": {},
+        "language_levels": {},
+        "experience": [
+          7,
+          null
+        ],
+        "remote_mode": "hybrid",
+        "remote_locations": [],
+        "seniority": "senior"
+      }
+    },
+    {
+      "name": "en_360t_student",
+      "source_hash": "005e3521d5118260d6a142ba7e26a82c61add8a601ac8f0ec1f2c5c5b6533200",
+      "source": {
+        "employer": "360t",
+        "source_job_id": "1967315",
+        "source_url": "https://360t.jobs.personio.de/job/1967315?language=en",
+        "feed_url": "https://360t.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:19:13.368977+00:00"
+      },
+      "label_notes": "The title states working student. Frameworks are alternatives that the flat schema cannot express. The office address alone is not an onsite policy.",
+      "expected": {
+        "required_skills": [
+          "Java",
+          "JUnit",
+          "TestNG",
+          "Selenium",
+          "Playwright"
+        ],
+        "preferred_skills": [],
+        "languages": {
+          "English": "required"
+        },
+        "language_levels": {
+          "English": "high proficiency"
+        },
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "working_student"
+      }
+    },
+    {
+      "name": "en_appliedai_student",
+      "source_hash": "ec635745c073b49cbc566e3f28e5c6ac0a67f997cb2b8fd14ab9e85a5b0d0912",
+      "source": {
+        "employer": "appliedai",
+        "source_job_id": "2690896",
+        "source_url": "https://appliedai.jobs.personio.de/job/2690896?language=en",
+        "feed_url": "https://appliedai.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:19:13.924358+00:00"
+      },
+      "label_notes": "API use is a broad skill, not a named protocol. Framework exposure is explicitly optional.",
+      "expected": {
+        "required_skills": [
+          "Python"
+        ],
+        "preferred_skills": [
+          "LangChain",
+          "Azure AI Foundry"
+        ],
+        "languages": {
+          "German": "required",
+          "English": "required"
+        },
+        "language_levels": {
+          "German": "proficiency",
+          "English": "proficiency"
+        },
+        "experience": null,
+        "remote_mode": "hybrid",
+        "remote_locations": [],
+        "seniority": "working_student"
+      }
+    },
+    {
+      "name": "en_smartbroker_lead",
+      "source_hash": "051cd23c6eccfa1af36c78066deb53a2da602fb8166175255eece5d65fade96f",
+      "source": {
+        "employer": "smartbroker",
+        "source_job_id": "2073623",
+        "source_url": "https://smartbroker.jobs.personio.de/job/2073623?language=en",
+        "feed_url": "https://smartbroker.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:19:41.475060+00:00"
+      },
+      "label_notes": "The integer-only contract records over 10 years with lower bound 10. It cannot preserve the exclusive boundary.",
+      "expected": {
+        "required_skills": [
+          "JavaScript",
+          "TypeScript",
+          "React",
+          "Next.js",
+          "Tailwind CSS",
+          "Node.js",
+          "RxJS",
+          "REST",
+          "CI/CD",
+          "GitLab"
+        ],
+        "preferred_skills": [],
+        "languages": {},
+        "language_levels": {},
+        "experience": [
+          10,
+          null
+        ],
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "lead"
+      }
+    },
+    {
+      "name": "en_entrix_senior",
+      "source_hash": "365b4172996fc5776ea5e51325636508ac3e1cd47b988e11dea74c5c404c2fec",
+      "source": {
+        "employer": "entrix",
+        "source_job_id": "2470675",
+        "source_url": "https://entrix.jobs.personio.de/job/2470675?language=en",
+        "feed_url": "https://entrix.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:19:15.054189+00:00"
+      },
+      "label_notes": "Five years is the overall requirement. Python and mentoring year counts are separate. The lead's biography is not an applicant requirement. Staff has no separate label in this contract.",
+      "expected": {
+        "required_skills": [
+          "Python"
+        ],
+        "preferred_skills": [
+          "AWS",
+          "AWS Lambda",
+          "Amazon ECS"
+        ],
+        "languages": {
+          "English": "required"
+        },
+        "language_levels": {
+          "English": "C1"
+        },
+        "experience": [
+          5,
+          null
+        ],
+        "remote_mode": "onsite",
+        "remote_locations": [],
+        "seniority": "senior"
+      }
+    },
+    {
+      "name": "en_smartbroker_senior",
+      "source_hash": "ec996ced01daa150c90a2946cf1099270e923d76ea641ed1dee955d4282538d0",
+      "source": {
+        "employer": "smartbroker",
+        "source_job_id": "1259155",
+        "source_url": "https://smartbroker.jobs.personio.de/job/1259155?language=en",
+        "feed_url": "https://smartbroker.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:19:15.657469+00:00"
+      },
+      "label_notes": "English and German are alternatives in the source. The current flat language map cannot preserve and/or logic. Several years does not set a number.",
+      "expected": {
+        "required_skills": [
+          "Java",
+          "Kotlin",
+          "REST",
+          "NoSQL",
+          "CI/CD"
+        ],
+        "preferred_skills": [],
+        "languages": {
+          "English": "required",
+          "German": "required"
+        },
+        "language_levels": {
+          "English": "very good",
+          "German": "very good"
+        },
+        "experience": null,
+        "remote_mode": "hybrid",
+        "remote_locations": [],
+        "seniority": "senior"
+      }
+    },
+    {
+      "name": "en_smartbroker_frontend",
+      "source_hash": "a0aaae0b25983a26f3efc6a39a5a856a5b5270f4b2713c7185604b64f90f96d8",
+      "source": {
+        "employer": "smartbroker",
+        "source_job_id": "308389",
+        "source_url": "https://smartbroker.jobs.personio.de/job/308389?language=en",
+        "feed_url": "https://smartbroker.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:19:16.207102+00:00"
+      },
+      "label_notes": "The mission contains explicit skill requirements. RxJS is explicitly a plus before the summary list. SEO is a broad domain, not a named technology.",
+      "expected": {
+        "required_skills": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "React",
+          "Tailwind CSS",
+          "Webpack",
+          "Git"
+        ],
+        "preferred_skills": [
+          "RxJS",
+          "Next.js",
+          "Strapi",
+          "Node.js",
+          "Storybook",
+          "Cypress",
+          "REST",
+          "GraphQL",
+          "Docker",
+          "GitLab",
+          "CI/CD"
+        ],
+        "languages": {},
+        "language_levels": {},
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "unspecified"
+      }
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 import re
 import html
 import hashlib
-from datetime import datetime, timezone
 from typing import Optional
 from models import Job
+from services.description_text import clean_description
 import config
+from services.job_dates import parse_publication_date
 
 # Clean text by removing HTML tags, script blocks and extra spaces
 def clean_text(value: Optional[str]) -> str:
@@ -44,24 +45,6 @@ def remote_guess(text: str, location: str = "") -> bool:
             return True
     return False
 
-# Check if the job posting is published within the allowed days
-def published_within_max_days(published_at: Optional[str], max_days: Optional[int] = config.MAX_DAYS_OLD) -> bool:
-    if max_days is None or published_at is None:
-        return True
-
-    try:
-        clean_date_str = str(published_at).replace("Z", "+00:00")
-        parsed_date = datetime.fromisoformat(clean_date_str)
-        now = datetime.now(timezone.utc)
-        if parsed_date.tzinfo is None:
-            parsed_date = parsed_date.replace(tzinfo=timezone.utc)
-        age_days = (now - parsed_date).days
-        return age_days <= max_days
-    except Exception:
-        # If date cannot be parsed, keep the job
-        return True
-
-
 def build_job(
     source: str,
     query: str,
@@ -81,7 +64,7 @@ def build_job(
     cleaned_title = clean_text(title)
     cleaned_company = clean_text(company)
     cleaned_location = clean_text(location)
-    cleaned_description = clean_text(description)
+    cleaned_description = clean_description(description) if description is not None else ""
     cleaned_category = clean_text(category)
 
     full_text = f"{cleaned_title} {cleaned_description}".lower()
@@ -97,12 +80,11 @@ def build_job(
         location=cleaned_location,
         remote_guess=is_remote,
         job_link=job_link or "",
-        published_at=published_at,
+        published_at=parse_publication_date(published_at).isoformat() if published_at is not None else None,
         description=cleaned_description,
         salary_min=salary_min,
         salary_max=salary_max,
         salary_currency=salary_currency,
         contract_time=contract_time,
         category=cleaned_category,
-        match_score=0,
     )

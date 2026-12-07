@@ -5,9 +5,9 @@ from services.text_utils import (
     make_dedupe_key,
     make_job_id,
     remote_guess,
-    published_within_max_days,
     build_job,
 )
+from services.job_dates import published_within_days
 
 
 class TestTextUtils(unittest.TestCase):
@@ -40,13 +40,13 @@ class TestTextUtils(unittest.TestCase):
     def test_remote_guess_negative(self):
         self.assertFalse(remote_guess("On-site office role in city center", "Berlin, Germany"))
 
-    def test_published_within_max_days(self):
+    def test_published_within_days(self):
         now_str = datetime.now(timezone.utc).isoformat()
         old_str = (datetime.now(timezone.utc) - timedelta(days=10)).isoformat()
 
-        self.assertTrue(published_within_max_days(now_str, max_days=3))
-        self.assertFalse(published_within_max_days(old_str, max_days=3))
-        self.assertTrue(published_within_max_days(None, max_days=3))
+        self.assertTrue(published_within_days(now_str, days=3))
+        self.assertFalse(published_within_days(old_str, days=3))
+        self.assertFalse(published_within_days(None, days=3))
 
     def test_build_job(self):
         job = build_job(
@@ -64,6 +64,18 @@ class TestTextUtils(unittest.TestCase):
         self.assertEqual(job.source, "TestPlatform")
         self.assertTrue(job.remote_guess)
         self.assertEqual(job.job_id, make_job_id("TestPlatform", "https://test.com/job/1", "Python Developer", "Acme Corp"))
+
+    def test_build_job_keeps_description_paragraphs_and_list_items(self):
+        job = build_job(
+            source="TestPlatform", query="python", title="<b>Python Developer</b>",
+            company="Example", location="Berlin", remote=False,
+            job_link="https://example.com/job/1", published_at=None,
+            description="<h2>Requirements</h2><ul><li>Python is required.</li>"
+                        "<li>React or Vue is a plus.</li></ul><p>We build R&amp;D tools.</p>",
+        )
+        self.assertEqual(job.description,
+                         "Requirements\nPython is required.\nReact or Vue is a plus.\nWe build R&D tools.")
+        self.assertEqual(job.title, "Python Developer")
 
 
 if __name__ == "__main__":

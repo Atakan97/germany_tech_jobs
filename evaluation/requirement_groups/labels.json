@@ -1,0 +1,213 @@
+{
+  "dataset_id": "requirement-groups-real-jobs-v1",
+  "fixture_type": "public_employer_postings",
+  "label_status": "source_reviewed_by_codex_before_v6_run_not_independently_reviewed",
+  "cases": [
+    {
+      "name": "de_nxt_hero_mobile",
+      "expected": {
+        "required_skills": [
+          "C#",
+          ".NET",
+          "SQL"
+        ],
+        "preferred_skills": [],
+        "skill_groups": [
+          {
+            "kind": "examples",
+            "requirement": "required",
+            "skills": [
+              ".NET MAUI",
+              "Android",
+              "iOS"
+            ]
+          },
+          {
+            "kind": "examples",
+            "requirement": "preferred",
+            "skills": [
+              "ASP.NET",
+              "TypeScript",
+              "Vue.js"
+            ]
+          }
+        ],
+        "languages": {
+          "German": "required"
+        },
+        "language_levels": {
+          "German": "Gute - sehr gute"
+        },
+        "experience": null,
+        "remote_mode": "hybrid",
+        "remote_locations": [],
+        "seniority": "unspecified"
+      },
+      "source_hash": "26e38fadfe6e8d8d781dc2ae1542b08c695f454c32e6c73d6f7d6c2577b3fedd",
+      "source": {
+        "employer": "NXT Hero GmbH",
+        "source_url": "https://www.arbeitnow.com/jobs/companies/nxt-hero-gmbh/c-net-mobile-developer-fur-freiburger-software-crew-all-gender-freiburg-im-breisgau-64763",
+        "language": "de",
+        "dedupe_key": "8d8e5bba0cf922997cb2",
+        "published_at": "2026-08-14T09:30:31+00:00"
+      },
+      "label_notes": "Core C#/.NET/SQL experience is required. Mobile tools are examples of required mobile experience. Web tools are examples of preferred web experience. The original flat collected source is kept unchanged."
+    },
+    {
+      "name": "en_360t_student",
+      "expected": {
+        "required_skills": [
+          "Java"
+        ],
+        "preferred_skills": [],
+        "skill_groups": [
+          {
+            "kind": "alternatives",
+            "requirement": "required",
+            "skills": [
+              "JUnit",
+              "TestNG",
+              "Selenium",
+              "Playwright"
+            ]
+          }
+        ],
+        "languages": {
+          "English": "required"
+        },
+        "language_levels": {
+          "English": "high proficiency"
+        },
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "working_student"
+      },
+      "source_hash": "005e3521d5118260d6a142ba7e26a82c61add8a601ac8f0ec1f2c5c5b6533200",
+      "source": {
+        "employer": "360t",
+        "source_job_id": "1967315",
+        "source_url": "https://360t.jobs.personio.de/job/1967315?language=en",
+        "feed_url": "https://360t.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:26:18.747559+00:00"
+      },
+      "label_notes": "One or more automation frameworks are required, not all four. CI/CD appears only in tasks. Office location alone does not establish onsite work."
+    },
+    {
+      "name": "en_appliedai_student",
+      "expected": {
+        "required_skills": [
+          "Python"
+        ],
+        "preferred_skills": [],
+        "skill_groups": [
+          {
+            "kind": "examples",
+            "requirement": "preferred",
+            "skills": [
+              "LangChain",
+              "Azure AI Foundry"
+            ]
+          }
+        ],
+        "languages": {
+          "German": "required",
+          "English": "required"
+        },
+        "language_levels": {
+          "German": "proficiency",
+          "English": "proficiency"
+        },
+        "experience": null,
+        "remote_mode": "hybrid",
+        "remote_locations": [],
+        "seniority": "working_student"
+      },
+      "source_hash": "ec635745c073b49cbc566e3f28e5c6ac0a67f997cb2b8fd14ab9e85a5b0d0912",
+      "source": {
+        "employer": "appliedai",
+        "source_job_id": "2690896",
+        "source_url": "https://appliedai.jobs.personio.de/job/2690896?language=en",
+        "feed_url": "https://appliedai.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:26:18.747611+00:00"
+      },
+      "label_notes": "Python experience is required. The profile says exposure to LangChain, Azure AI Foundry, or similar tools is a plus: examples of preferred framework experience. Task technologies alone are not requirements."
+    },
+    {
+      "name": "en_manthey_intern_student",
+      "expected": {
+        "required_skills": [
+          "SQL"
+        ],
+        "preferred_skills": [
+          "MATLAB",
+          "C#",
+          "Python",
+          "Flutter",
+          "AWS"
+        ],
+        "skill_groups": [],
+        "languages": {
+          "English": "required"
+        },
+        "language_levels": {
+          "English": "very good"
+        },
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "unspecified"
+      },
+      "source_hash": "8011a9a97693f7c6fcab531610fbd7820fa42b6f18bf83755f3070a93f9ecadf",
+      "source": {
+        "employer": "manthey-racing-gmbh",
+        "source_job_id": "747392",
+        "source_url": "https://manthey-racing-gmbh.jobs.personio.de/job/747392?language=en",
+        "feed_url": "https://manthey-racing-gmbh.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:26:17.604641+00:00"
+      },
+      "label_notes": "The title offers intern and working student roles. Mobile working possible alone does not say fully remote or define an office schedule."
+    },
+    {
+      "name": "en_smartbroker_lead",
+      "expected": {
+        "required_skills": [
+          "JavaScript",
+          "TypeScript",
+          "React",
+          "Next.js",
+          "Tailwind CSS",
+          "Node.js",
+          "RxJS",
+          "REST",
+          "CI/CD",
+          "GitLab"
+        ],
+        "preferred_skills": [],
+        "skill_groups": [],
+        "languages": {},
+        "language_levels": {},
+        "experience": [
+          10,
+          null
+        ],
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "lead"
+      },
+      "source_hash": "051cd23c6eccfa1af36c78066deb53a2da602fb8166175255eece5d65fade96f",
+      "source": {
+        "employer": "smartbroker",
+        "source_job_id": "2073623",
+        "source_url": "https://smartbroker.jobs.personio.de/job/2073623?language=en",
+        "feed_url": "https://smartbroker.jobs.personio.de/xml?language=en",
+        "language": "en",
+        "retrieved_at": "2026-10-19T23:26:19.326144+00:00"
+      },
+      "label_notes": "The integer-only contract records over 10 years with lower bound 10. It cannot preserve the exclusive boundary."
+    }
+  ]
+}

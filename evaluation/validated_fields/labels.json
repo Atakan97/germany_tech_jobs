@@ -1,0 +1,61 @@
+{
+  "dataset_id": "validated-fields-additional-jobs-v1",
+  "fixture_type": "public_employer_postings",
+  "label_status": "source_reviewed_by_codex_before_v7_calls_not_independently_reviewed",
+  "cases": [
+    {
+      "name": "de_crossbase_intern",
+      "expected": {
+        "required_skills": [],
+        "preferred_skills": [],
+        "skill_groups": [],
+        "languages": {
+          "German": "required"
+        },
+        "language_levels": {
+          "German": "very good"
+        },
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "intern"
+      },
+      "source_hash": "6900e0e0e16fad67da9d0277959c91df5a7902f4c3998a75cf4e149ac1ce4489",
+      "source": {
+        "employer": "crossbase",
+        "source_job_id": "1228616",
+        "source_url": "https://crossbase.jobs.personio.de/job/1228616?language=de",
+        "feed_url": "https://crossbase.jobs.personio.de/xml?language=de",
+        "language": "de",
+        "retrieved_at": "2026-10-19T23:26:13.748113+00:00"
+      },
+      "label_notes": "The technologies are in the tasks section. A later student job is a future option, not this role."
+    },
+    {
+      "name": "de_team_student",
+      "expected": {
+        "required_skills": [
+          "SQL"
+        ],
+        "preferred_skills": [],
+        "skill_groups": [],
+        "languages": {},
+        "language_levels": {},
+        "experience": null,
+        "remote_mode": "unspecified",
+        "remote_locations": [],
+        "seniority": "working_student"
+      },
+      "source_hash": "d9fe3d5b5bce46aea59fe4d3921505503b69be8eb37137c1caead8c095b9d2ba",
+      "source": {
+        "employer": "team-gmbh",
+        "source_job_id": "1440954",
+        "source_url": "https://team-gmbh.jobs.personio.de/job/1440954?language=de",
+        "feed_url": "https://team-gmbh.jobs.personio.de/xml?language=de",
+        "language": "de",
+        "retrieved_at": "2026-10-19T23:26:14.261603+00:00"
+      },
+      "label_notes": "Only SQL is named as a skill requirement. Other technologies appear in tasks."
+    }
+  ]
+}

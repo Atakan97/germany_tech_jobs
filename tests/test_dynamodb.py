@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 from models import Job
 from storage.repository import JobRepository
@@ -31,17 +32,20 @@ class TestDynamoDBRepository(unittest.TestCase):
                 location="Berlin",
                 remote_guess=True,
                 job_link="https://example.com/1",
-                published_at="2026-08-16T00:00:00Z",
+                published_at=datetime.now(timezone.utc).isoformat(),
                 description="Python engineer",
                 salary_min=60000.0,
-                match_score=5,
             )
         ]
 
         result = repo.save_jobs(sample_jobs)
         self.assertEqual(result["total"], 1)
         self.assertEqual(result["saved"], 1)
-        mock_table.put_item.assert_called_once()
+        mock_table.update_item.assert_called_once()
+        mock_table.put_item.assert_not_called()
+        expression = mock_table.update_item.call_args.kwargs["UpdateExpression"]
+        self.assertIn("if_not_exists(#first_seen_at", expression)
+        self.assertNotIn("job_analysis", expression)
 
     @patch("boto3.resource")
     def test_get_job_success(self, mock_boto_resource):
@@ -62,7 +66,7 @@ class TestDynamoDBRepository(unittest.TestCase):
 
         self.assertIsNotNone(item)
         self.assertEqual(item["title"], "Python Developer")
-        mock_table.get_item.assert_called_once_with(Key={"dedupe_key": "key123"})
+        mock_table.get_item.assert_called_once_with(Key={"dedupe_key": "key123"}, ConsistentRead=True)
 
 
 if __name__ == "__main__":

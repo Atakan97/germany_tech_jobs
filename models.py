@@ -21,7 +21,6 @@ class Job:
     salary_currency: Optional[str] = None
     contract_time: Optional[str] = None
     category: Optional[str] = None
-    match_score: int = 0
     first_seen_at: Optional[str] = None
 
     # Convert job object fields to a dictionary manually
@@ -43,7 +42,6 @@ class Job:
             "salary_currency": self.salary_currency,
             "contract_time": self.contract_time,
             "category": self.category,
-            "match_score": self.match_score,
             "first_seen_at": self.first_seen_at,
         }
 
@@ -78,6 +76,5 @@ class Job:
             salary_currency=data.get("salary_currency"),
             contract_time=data.get("contract_time"),
             category=data.get("category"),
-            match_score=int(data.get("match_score", 0)),
             first_seen_at=data.get("first_seen_at"),
         )

@@ -1,0 +1,8 @@
+# Optional analyzer; install separately from the collector's dependencies.
+langgraph>=1.0,<2.0
+# SDK context is used only to turn off automatic cloud tracing.
+langsmith>=0.3,<1.0
+pydantic>=2.7,<3.0
+requests>=2.32,<3.0
+python-dotenv>=1.0,<2.0
+tiktoken>=0.12,<1.0

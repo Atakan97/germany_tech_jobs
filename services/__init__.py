@@ -3,14 +3,13 @@ from .text_utils import (
     make_dedupe_key,
     make_job_id,
     remote_guess,
-    published_within_max_days,
     build_job,
 )
-from .scorer_service import calc_match_score
+from .job_dates import published_within_days
 from .filter_service import (
     is_senior_title,
     passes_focus,
-    filter_and_score_records,
+    filter_job_records,
 )
 
 __all__ = [
@@ -18,10 +17,9 @@ __all__ = [
     "make_dedupe_key",
     "make_job_id",
     "remote_guess",
-    "published_within_max_days",
+    "published_within_days",
     "build_job",
-    "calc_match_score",
     "is_senior_title",
     "passes_focus",
-    "filter_and_score_records",
+    "filter_job_records",
 ]

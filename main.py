@@ -7,7 +7,8 @@ from platforms import (
     JoobleFetcher,
     RemoteOKFetcher,
 )
-from services import filter_and_score_records
+from services import filter_job_records
+from services.job_dates import parse_publication_date
 from storage import JobRepository
 
 
@@ -35,18 +36,20 @@ def collect_jobs() -> List[Job]:
 
 def main():
     print("Starting Germany Tech Jobs Collector...")
+    repo = JobRepository()
+    print(f"Retention cleanup: {repo.delete_expired_jobs()}")
 
     # Collect jobs from platforms
     raw_jobs = collect_jobs()
     print(f"\nTotal raw jobs collected: {len(raw_jobs)}")
 
-    # Filter and score jobs
-    filtered_jobs = filter_and_score_records(raw_jobs)
+    # Filter jobs
+    filtered_jobs = filter_job_records(raw_jobs)
 
     if not filtered_jobs:
         print("\nNo jobs passed the filters.")
         print("Suggestions:")
-        print("- Increase MAX_DAYS_OLD value in config.py.")
+        print("- Check whether the sources have postings from the last seven days.")
         print("- Expand TECH_KEYWORDS list in config.py.")
         print("- Set ENABLE_REMOTEOK to True in config.py.")
         return
@@ -55,16 +58,16 @@ def main():
 
     # Save to Amazon DynamoDB NoSQL
     print(f"Saving jobs to Amazon DynamoDB table...")
-    repo = JobRepository()
     result = repo.save_jobs(filtered_jobs)
 
     print(f"Successfully processed {result.get('saved', 0)} of {len(filtered_jobs)} jobs to DynamoDB.")
 
-    # Print preview of top jobs
-    print("\nTop 10 highest matching jobs:")
-    sorted_jobs = sorted(filtered_jobs, key=lambda j: j.match_score, reverse=True)[:10]
-    for i, j in enumerate(sorted_jobs, 1):
-        print(f"{i}. [{j.source}] {j.title} at {j.company} (Score: {j.match_score}) -> {j.job_link}")
+    # Print preview of the newest jobs
+    print("\nNewest 10 jobs:")
+    newest_jobs = sorted(filtered_jobs, key=lambda job: parse_publication_date(job.published_at),
+                         reverse=True)[:10]
+    for position, job in enumerate(newest_jobs, 1):
+        print(f"{position}. [{job.source}] {job.title} at {job.company} -> {job.job_link}")
 
 
 if __name__ == "__main__":

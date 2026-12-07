@@ -1,16 +1,18 @@
 from main import collect_jobs
-from services import filter_and_score_records
+from services import filter_job_records
 from storage import JobRepository
 
 
 # AWS Lambda entry point for serverless scheduled runs
 def lambda_handler(event, context):
     print("Starting Job Collector inside AWS Lambda...")
+    repo = JobRepository()
+    print(f"Retention cleanup: {repo.delete_expired_jobs()}")
 
     raw_jobs = collect_jobs()
     print(f"Total raw jobs collected: {len(raw_jobs)}")
 
-    filtered_jobs = filter_and_score_records(raw_jobs)
+    filtered_jobs = filter_job_records(raw_jobs)
     print(f"Filtered jobs ready for DynamoDB: {len(filtered_jobs)}")
 
     if not filtered_jobs:
@@ -23,7 +25,6 @@ def lambda_handler(event, context):
             }
         }
 
-    repo = JobRepository()
     result = repo.save_jobs(filtered_jobs)
 
     return {

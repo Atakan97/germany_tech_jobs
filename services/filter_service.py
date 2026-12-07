@@ -1,7 +1,7 @@
 from typing import List, Optional, Set
 from models import Job
 from services.text_utils import remote_guess, make_dedupe_key
-from services.scorer_service import calc_match_score
+from services.job_dates import published_within_days
 import config
 
 # Check if the job title contains senior or management terms
@@ -18,12 +18,14 @@ def passes_focus(title: Optional[str], description: Optional[str]) -> bool:
     text = f" {(title or '').lower()} {(description or '').lower()} "
     return any(keyword in text for keyword in config.TECH_KEYWORDS)
 
-# Filter jobs and calculate scores
-def filter_and_score_records(records: List[Job]) -> List[Job]:
+# Filter jobs: keep recent, non-senior, tech-related jobs and remove duplicates
+def filter_job_records(records: List[Job]) -> List[Job]:
     filtered: List[Job] = []
     local_seen: Set[str] = set()
 
     for job in records:
+        if not published_within_days(job.published_at):
+            continue
         if not job.title:
             continue
 
@@ -34,8 +36,6 @@ def filter_and_score_records(records: List[Job]) -> List[Job]:
             continue
 
         full_text = f"{job.title} {job.description}".lower()
-
-        job.match_score = calc_match_score(full_text)
 
         job.remote_guess = bool(job.remote_guess or remote_guess(full_text, job.location))
 

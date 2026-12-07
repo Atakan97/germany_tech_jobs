@@ -1,4 +1,3 @@
 boto3
 requests
 python-dotenv
-spacy>=3.7.0
